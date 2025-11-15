@@ -36,7 +36,7 @@ import {
 	updateExpenseType,
 	deleteExpenseType,
 	createExpenseType,
-} from "../../../../services/admin/expenseTypeService";
+} from "../../../../services/admin/ExpenseTypeService";
 import { useAuth } from "../../../../context/AuthContext";
 
 function TablePaginationActions({ count, page, rowsPerPage, onPageChange }) {

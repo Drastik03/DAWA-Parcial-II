@@ -1,12 +1,23 @@
 /** biome-ignore-all lint/nursery/useUniqueElementIds: <explanation> */
 import { useState } from "react";
-import { Box, Menu } from "@mui/material";
+import { Box, Menu, Button } from "@mui/material";
+import { IconInfoCircle } from "@tabler/icons";
+import AboutModal from "src/components/shared/AboutModal";
 
 const AppDD = () => {
 	const [anchorEl2, setAnchorEl2] = useState(null);
+	const [openAboutModal, setOpenAboutModal] = useState(false);
 
 	const handleClose2 = () => {
 		setAnchorEl2(null);
+	};
+
+	const handleOpenAboutModal = () => {
+		setOpenAboutModal(true);
+	};
+
+	const handleCloseAboutModal = () => {
+		setOpenAboutModal(false);
 	};
 
 	return (
@@ -33,19 +44,27 @@ const AppDD = () => {
 					}}
 				></Menu>
 			</Box>
-			{/*
-          --- AQUI SI QUIEREN AGREGAR ITEMS DE MENU
+			{/* ------------------------------------------- */}
+			{/* About Button */}
+			{/* ------------------------------------------- */}
+			<Button
+				color="inherit"
+				sx={{
+					color: (theme) => theme.palette.text.secondary,
+					fontWeight: 500,
+					"&:hover": {
+						backgroundColor: (theme) => theme.palette.action.hover,
+					},
+				}}
+				variant="text"
+				onClick={handleOpenAboutModal}
+				startIcon={<IconInfoCircle size={20} />}
+			>
+				Acerca de
+			</Button>
 
-          <Button color="inherit" sx={{color: (theme) => theme.palette.text.secondary}} variant="text" to="/apps/chats" component={Link}>
-            Chat
-          </Button>
-          <Button color="inherit" sx={{color: (theme) => theme.palette.text.secondary}} variant="text" to="/apps/calendar" component={Link}>
-            Calendar
-          </Button>
-          <Button color="inherit" sx={{color: (theme) => theme.palette.text.secondary}} variant="text" to="/apps/email" component={Link}>
-            Email
-          </Button>
-        */}
+			{/* About Modal */}
+			<AboutModal open={openAboutModal} onClose={handleCloseAboutModal} />
 		</>
 	);
 };

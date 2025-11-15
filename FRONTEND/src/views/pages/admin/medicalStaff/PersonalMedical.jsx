@@ -31,7 +31,7 @@ import { useAuth } from "../../../../context/AuthContext";
 import {
 	createPersonalMedical,
 	deletePersonalMedical,
-} from "../../../../services/admin/personalMedicalService";
+} from "../../../../services/admin/PersonalMedicalService";
 import { useForm, Controller } from "react-hook-form";
 import EditModalPersonalMedical from "./EditModalPersonalMedical";
 

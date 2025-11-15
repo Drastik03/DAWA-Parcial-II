@@ -11,7 +11,7 @@ import {
 	Autocomplete,
 } from "@mui/material";
 import { useForm, Controller } from "react-hook-form";
-import { updatePersonalMedical } from "../../../../services/admin/personalMedicalService";
+import { updatePersonalMedical } from "../../../../services/admin/PersonalMedicalService";
 import { useAuth } from "../../../../context/AuthContext";
 
 const EditModalPersonalMedical = ({
